@@ -188,10 +188,19 @@
       "snack_signup": false
     },
     {
-      "id": "mdb-knights-16-17u-2027",
-      "team_name": "MDB Knights 16/17U",
+      "id": "mdb-knights-16u-fitzgibbons-2027",
+      "team_name": "MDB Knights 16U",
+      "coach": "Fitzgibbons",
       "year": 2027,
-      "ntfy_topic": "mdb-knights-16-17u-2027",
+      "ntfy_topic": "mdb-knights-16u-fitzgibbons-2027",
+      "snack_signup": false
+    },
+    {
+      "id": "mdb-knights-17u-duffy-morrissey-2027",
+      "team_name": "MDB Knights 17U",
+      "coach": "Duffy/Morrissey",
+      "year": 2027,
+      "ntfy_topic": "mdb-knights-17u-duffy-morrissey-2027",
       "snack_signup": false
     }
   ],
@@ -316,7 +325,14 @@
           "15U Golbranson",
           "15U"
         ],
-        "mdb-knights-16-17u-2027": [
+        "mdb-knights-16u-fitzgibbons-2027": [
+          "16U Fitzgibbons",
+          "16U",
+          "16/17U"
+        ],
+        "mdb-knights-17u-duffy-morrissey-2027": [
+          "17U Duffy/Morrissey",
+          "17U",
           "16/17U"
         ]
       }
