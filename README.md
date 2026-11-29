@@ -4,7 +4,7 @@ Automated calendar subscriptions for MDB Knights Perfect Game baseball schedules
 
 ## How It Works
 
-1. **GitHub Actions** runs twice daily (8 AM & 8 PM ET)
+1. **GitHub Actions** runs on a seasonal schedule: four times daily March–June (6 AM, 11 AM, 4 PM, 10 PM ET), once daily in July–August, and Mon/Wed/Fri mornings September–February. Approved issues and pushes to `config.json` trigger a run immediately
 2. **Scraper** fetches team schedules from [Perfect Game](https://www.perfectgame.org)
 3. **Calendar files** (per-team `.ics` in `calendars/`) are generated and committed
 4. **GitHub Pages** serves the calendar for subscription
@@ -17,10 +17,25 @@ Visit the [calendar page](https://aknowles.github.io/milton-club-baseball) for p
 
 ### Setup by Platform
 
-- **Google Calendar:** Other calendars (+) → From URL → paste URL
-- **Apple Calendar:** File → New Calendar Subscription → paste URL
+- **Google Calendar:** On calendar.google.com: Other calendars (+) → From URL → paste URL
+- **Android:** Subscribe through Google Calendar on the web (the app can't add a calendar by URL); it then syncs to the phone
+- **Apple Calendar (Mac):** File → New Calendar Subscription → paste URL
 - **iPhone/iPad:** Tap "Subscribe" button on the calendar page
 - **Outlook:** Add calendar → Subscribe from web
+
+### How Quickly Changes Reach a Calendar App
+
+The page is rebuilt on every run, but each calendar app re-downloads the feed on its own timetable, which this project can't control:
+
+| App | Refresh | Force a refresh |
+|-----|---------|-----------------|
+| iPhone/iPad Calendar | Per Settings → Apps → Calendar → Calendar Accounts → Fetch New Data | Calendar → Calendars → pull down |
+| Mac Calendar | Per-calendar Auto-refresh (Get Info), down to 5 minutes | View → Refresh Calendars |
+| Google Calendar | Roughly every 12–24 hours, sometimes longer | Not possible |
+| Outlook.com / new Outlook / mobile | Server-side, hours to more than a day | Not possible |
+| Classic Outlook (Windows) | On Send/Receive | F9 |
+
+"Download .ics" is a one-time import that never updates. For same-day changes, families should rely on push notifications and the page itself. The page's FAQ (generated in `scraper.py`) explains this for families.
 
 ## Push Notifications (ntfy.sh)
 
@@ -32,15 +47,7 @@ To receive notifications:
 
 ## Teams
 
-| Team | Age Group | ntfy Topic |
-|------|-----------|------------|
-| MDB Knights 11U Gold | 11U | `mdb-knights-11u-gold` |
-| MDB Knights 14U Blue | 14U | `mdb-knights-14u-blue` |
-| MDB Knights 11U Blue | 11U | `mdb-knights-11u-blue` |
-| MDB Knights 13U Gold | 13U | `mdb-knights-13u-gold` |
-| MDB Knights 13U Blue | 13U | `mdb-knights-13u-blue` |
-| MDB Knights 10U Gold | 10U | `mdb-knights-10u-gold` |
-| Braintree Bandits 11U Mercado | 11U | `braintree-bandits-11u-mercado` |
+The current teams, their calendar links and ntfy topics are listed on the [calendar page](https://aknowles.github.io/milton-club-baseball). Each season's teams are separate entries, so families subscribe again each season.
 
 Teams are configured in `config.json`. To add a team, add an entry with the Perfect Game team page URL, team name, year, and ntfy topic.
 

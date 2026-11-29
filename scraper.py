@@ -2477,17 +2477,18 @@ def generate_index_html(all_games, config, rosters_by_team=None):
     <div class="instructions">
         <h2>How to Subscribe</h2>
         <ul>
-            <li><strong>Google Calendar:</strong> Other calendars (+) &rarr; From URL &rarr; paste URL</li>
+            <li><strong>Google Calendar:</strong> On <a href="https://calendar.google.com" style="color:#1e6b3a;">calendar.google.com</a>: Other calendars (+) &rarr; From URL &rarr; paste URL</li>
             <li><strong>Apple Calendar:</strong> File &rarr; New Calendar Subscription &rarr; paste URL</li>
-            <li><strong>iPhone/iPad:</strong> Tap "Subscribe" button, or Settings &rarr; Calendar &rarr; Accounts &rarr; Add Subscribed Calendar</li>
+            <li><strong>iPhone/iPad:</strong> Tap "Subscribe" button, or Settings &rarr; Apps &rarr; Calendar &rarr; Calendar Accounts &rarr; Add Account &rarr; Other &rarr; Add Subscribed Calendar</li>
+            <li><strong>Android:</strong> Use Google Calendar in a web browser (above) &mdash; the calendar then syncs to your phone</li>
             <li><strong>Outlook:</strong> Add calendar &rarr; Subscribe from web</li>
         </ul>
-        <p><strong>Tip:</strong> Calendars auto-update every 24 hours. Schedule data refreshes several times a day in season.</p>
+        <p><strong>Tip:</strong> Subscribe rather than download, so changes keep flowing in. Your calendar app decides how often it checks for updates &mdash; anywhere from minutes (Apple) to a day or more (Google, Outlook). See the FAQ below, and turn on push notifications for last-minute changes.</p>
     </div>
 
     <div class="instructions" style="margin-top: 16px;">
         <h2>Push Notifications</h2>
-        <p>Get notified on your phone when games are added, removed, or changed (time/location updates).</p>
+        <p>Get notified on your phone when games or practices are added, removed, postponed, cancelled or changed (time/location updates). Alerts arrive right away, well before most calendar apps refresh.</p>
         <ol>
             <li>Install the free <a href="https://ntfy.sh" style="color:#1e6b3a; font-weight:600;">ntfy app</a> (<a href="https://apps.apple.com/us/app/ntfy/id1625396347" style="color:#1e6b3a;">iOS</a> / <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" style="color:#1e6b3a;">Android</a>)</li>
             <li>Open the app and tap <strong>+</strong> to subscribe to a topic</li>
@@ -2512,20 +2513,45 @@ def generate_index_html(all_games, config, rosters_by_team=None):
     <div class="instructions" style="margin-top: 16px;">
         <h2>FAQ</h2>
         <details style="margin-bottom:12px;">
-            <summary style="cursor:pointer; font-weight:600;">How often does the calendar update?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">The schedule is copied from Perfect Game automatically. Your calendar app may take a few hours to pull the latest file &mdash; most apps refresh subscriptions every 12&ndash;24 hours.</p>
+            <summary style="cursor:pointer; font-weight:600;">How often is the schedule updated?</summary>
+            <p style="margin:8px 0 0 0; color:#555;">This site re-reads Perfect Game and the club practice sheet on a schedule that follows the season: <strong>four times a day March&ndash;June</strong> (about 6 AM, 11 AM, 4 PM and 10 PM Eastern), <strong>once a day in July and August</strong> (about 8 AM), and <strong>Monday, Wednesday and Friday mornings from September to February</strong>. Runs can start a little late. Approved practice changes, postponements and snack sign-ups rebuild the schedule right away, without waiting for the next run.</p>
+            <p style="margin:8px 0 0 0; color:#555;">The &ldquo;Last updated&rdquo; time at the bottom of this page shows the most recent run. This page is always the freshest view &mdash; your calendar app then picks the change up on its own timetable (next question).</p>
+        </details>
+        <details style="margin-bottom:12px;">
+            <summary style="cursor:pointer; font-weight:600;">This page shows a change, but my calendar doesn't. Why?</summary>
+            <p style="margin:8px 0 0 0; color:#555;">Subscribed calendars are not live. Each calendar app re-downloads the schedule on its own timetable, and we can't push an update to it or speed it up from our side:</p>
+            <ul style="margin:8px 0 0 0; color:#555; padding-left:20px;">
+                <li style="margin-bottom:6px;"><strong>iPhone / iPad (Apple Calendar):</strong> follows your Fetch setting &mdash; Settings &rarr; Apps &rarr; Calendar &rarr; Calendar Accounts &rarr; Fetch New Data (on older iOS: Settings &rarr; Calendar &rarr; Accounts &rarr; Fetch New Data). Choose every 15 minutes or hourly for quicker updates. To refresh now, open Calendar, tap <strong>Calendars</strong> at the bottom and pull down on the list.</li>
+                <li style="margin-bottom:6px;"><strong>Mac (Apple Calendar):</strong> right-click the calendar &rarr; Get Info &rarr; Auto-refresh, which can be as often as every 5 minutes. View &rarr; Refresh Calendars updates it immediately.</li>
+                <li style="margin-bottom:6px;"><strong>Google Calendar (web, Android, or a Google account on iPhone):</strong> the slowest. Google re-checks subscribed calendars roughly every 12&ndash;24 hours, sometimes longer. There is no refresh button or setting, and reloading the page or app does not fetch a new copy.</li>
+                <li style="margin-bottom:6px;"><strong>Outlook.com, new Outlook and the Outlook mobile app:</strong> refreshed by Microsoft's servers, usually within several hours but it can take more than a day. There is no manual refresh.</li>
+                <li style="margin-bottom:6px;"><strong>Classic Outlook for Windows:</strong> updates with Send/Receive (press F9 to do it now).</li>
+            </ul>
+            <p style="margin:8px 0 0 0; color:#555;">Because of these delays, a same-day change (a rainout, a new game time) may not reach your calendar in time. For those, turn on <strong>push notifications</strong> above &mdash; they arrive within moments of a change being detected &mdash; and check this page before you leave.</p>
+        </details>
+        <details style="margin-bottom:12px;">
+            <summary style="cursor:pointer; font-weight:600;">I tapped &ldquo;Download .ics&rdquo; and my calendar never updates.</summary>
+            <p style="margin:8px 0 0 0; color:#555;">A downloaded file is a one-time copy: importing it adds the events as they were at that moment and they never change. To stay in sync, use <strong>Subscribe</strong> (or paste the calendar URL into your app's &ldquo;subscribe&rdquo; / &ldquo;from URL&rdquo; option) and remove the imported copy.</p>
+        </details>
+        <details style="margin-bottom:12px;">
+            <summary style="cursor:pointer; font-weight:600;">How do I subscribe on Android?</summary>
+            <p style="margin:8px 0 0 0; color:#555;">The Subscribe button is built for Apple devices and often does nothing on Android. Instead, copy your team's calendar URL, open <a href="https://calendar.google.com" style="color:#1e6b3a;">calendar.google.com</a> in a browser (the Google Calendar app can't add calendars by URL), and choose Other calendars (+) &rarr; From URL. If it doesn't then show on your phone, open the Google Calendar app &rarr; Settings &rarr; tap the calendar &rarr; turn on Sync.</p>
+        </details>
+        <details style="margin-bottom:12px;">
+            <summary style="cursor:pointer; font-weight:600;">It's a new season &mdash; do I need to subscribe again?</summary>
+            <p style="margin:8px 0 0 0; color:#555;">Yes. Each season's teams get their own calendar and their own push-alert topic, so last year's subscription won't pick up the new schedule. Subscribe to your new team above, then remove the old calendar from your app. Earlier teams stay available under <strong>Past seasons</strong>.</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">What triggers a push notification?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">Notifications are sent when Perfect Game data changes between runs: new games added, games removed, or time/location updates. Practice additions via GitHub Issues also trigger a calendar update on the next run.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Any change to an upcoming event found during an update: a game or practice added, removed, rescheduled, or given a new time, location or opponent, and games marked postponed, cancelled or reinstated. Approved snack sign-ups and swaps also send one. Alerts go out when an update runs, so a change made on Perfect Game is announced at the next scheduled run rather than the instant it is made.</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">Why don't I see practices on the calendar?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">Practices must be added to the schedule by a coach or admin. Only explicitly scheduled practices appear &mdash; there is no auto-generated weekly cadence. If your coach has scheduled a practice and it's not showing up, give it up to 24 hours for your calendar app to refresh.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Practices come from two places: the club's practice sheet (winter workouts are imported from it automatically on every update) and one-off practices added by a coach or admin. There is no assumed weekly routine &mdash; if a practice isn't in the sheet and hasn't been added, it won't appear. If it shows on this page but not in your calendar app, the app just hasn't refreshed yet (see above).</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">How do I add, cancel, or change a practice?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">Coaches and team admins can submit practice changes through our <a href="https://github.com/aknowles/milton-club-baseball/issues/new/choose" style="color:#1e6b3a;">GitHub Issues page</a>. Choose the appropriate template (Add Practice, Cancel Practice, or Modify Practice), fill in the details, and submit. Each issue is for a single team. Once submitted, an admin reviews and comments <code>/approve</code> on the issue to apply the change. The calendar updates automatically after that.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Coaches and team admins can submit practice changes through our <a href="https://github.com/aknowles/milton-club-baseball/issues/new/choose" style="color:#1e6b3a;">GitHub Issues page</a> (a free GitHub account is needed). Choose the appropriate form (Add Practice, Cancel Practice, or Modify Practice), fill in the details, and submit. Each request is for a single team. An admin then reviews it and comments <code>/approve</code> to apply the change, and the schedule rebuilds right away. Cancel and Modify also work on practices that came from the club practice sheet.</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">What kinds of events can be added as practices?</summary>
@@ -2533,11 +2559,15 @@ def generate_index_html(all_games, config, rosters_by_team=None):
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">A game time or location looks wrong &mdash; what do I do?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">This calendar pulls directly from Perfect Game. If something looks off, check the <a href="https://www.perfectgame.org" style="color:#1e6b3a;">PG website</a> first &mdash; if it's wrong there, contact your tournament director. If PG is correct but the calendar is wrong, let your team admin know so they can investigate.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Games are copied directly from Perfect Game. If something looks off, check the <a href="https://www.perfectgame.org" style="color:#1e6b3a;">PG website</a> first (each opponent name on this page links to it) &mdash; if it's wrong there, contact your coach or tournament director. If PG is correct but this page is wrong, let your team admin know so they can investigate. If only your calendar app is wrong, it probably hasn't refreshed yet.</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">How do I mark a game as postponed or cancelled?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">Click the <strong>Report Postponed / Cancelled</strong> button under your team, fill in the date and status, and submit the issue. An admin will review and apply the change. The game will then show a &#9888;&#65039; (postponed) or &#128683; (cancelled) icon on the calendar and this page.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Games that Perfect Game marks as postponed or cancelled are picked up automatically. For anything else, click the <strong>Report Postponed / Cancelled</strong> button under your team (shown when the team has upcoming games), fill in the date and status, and submit. Once an admin approves it, the game shows a &#9888;&#65039; (postponed) or &#128683; (cancelled) icon in the calendar and on this page, and a push notification goes out.</p>
+        </details>
+        <details style="margin-bottom:12px;">
+            <summary style="cursor:pointer; font-weight:600;">How do snack sign-ups work?</summary>
+            <p style="margin:8px 0 0 0; color:#555;">Teams that use it have <strong>Sign Up for Snacks</strong> and <strong>Swap Lunch Day</strong> buttons in their section. Pick the game date and your family, submit the form that opens, and once an admin approves it your family name appears next to that game here and in the calendar event.</p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">What do the icons on the schedule mean?</summary>
@@ -2549,12 +2579,14 @@ def generate_index_html(all_games, config, rosters_by_team=None):
                 &#9888;&#65039; Postponed &bull;
                 &#128683; Cancelled &bull;
                 &#127947;&#65039; Practice &bull;
-                &#128663; Far away game (distance from Milton, MA shown)
+                &#9898; Home game, white jersey &bull;
+                &#128996; Away game, dark jersey &bull;
+                &#128663; Far away game (40+ miles from Milton, MA; distance shown)
             </p>
         </details>
         <details style="margin-bottom:12px;">
             <summary style="cursor:pointer; font-weight:600;">Is ntfy.sh free? Is it private?</summary>
-            <p style="margin:8px 0 0 0; color:#555;">Yes, ntfy.sh is free and open-source. Topics are public by default &mdash; anyone who knows the topic name can subscribe. The topic names used here are specific enough that random discovery is unlikely, but notifications only contain schedule data (team names, dates, times, locations), not any personal information.</p>
+            <p style="margin:8px 0 0 0; color:#555;">Yes, ntfy.sh is free and open-source, and you don't need an account. Topics are public &mdash; anyone who knows a topic name (they are listed on this page) can subscribe. Notifications contain schedule details only (team names, dates, times, locations) plus, for teams using snack sign-ups, the family surnames signed up for a date. No player names or contact details are sent.</p>
         </details>
     </div>
 
